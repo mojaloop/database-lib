@@ -46,10 +46,10 @@
     "release": "standard-version --releaseCommitMessageFormat 'chore(release): {{currentTag}} [skip ci]'"
   },
   "dependencies": {
-    "@mojaloop/central-services-error-handling": "13.2.1",
+    "@mojaloop/central-services-error-handling": "13.2.2",
     "knex": "3.3.0",
     "mysql": "^2.18.1",
-    "mysql2": "^3.26.0"
+    "mysql2": "^3.26.1"
   },
   "devDependencies": {
     "@mojaloop/license-scanner-tool": "^1.1.3",
