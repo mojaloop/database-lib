@@ -33,7 +33,7 @@
     "test:unit": "npx tape 'test/unit/**/*.test.js'",
     "test:unit:spec": "npm run test:unit | tap-spec",
     "test:xunit": "npm run test:unit | tap-xunit > ./test/results/xunit.xml",
-    "test:int": "npx jest test/integration/database.test.js --testTimeout=30000",
+    "test:int": "npx jest test/integration --testTimeout=30000",
     "test:coverage": "npx nyc --reporter=lcov --reporter=text-summary tapes -- 'test/unit/**/**.test.js'",
     "test:coverage-check": "npm run test:coverage && nyc check-coverage",
     "test:functional": "echo 'No functional tests defined'",
@@ -41,12 +41,12 @@
     "audit:fix": "npm audit fix",
     "audit:check": "npx audit-ci --config ./audit-ci.jsonc",
     "license:check": "npx @mojaloop/license-scanner-tool .",
-    "dep:check": "npx ncu -e 2",
-    "dep:update": "npx ncu -u",
+    "dep:check": "npx npm-check-updates -e 2",
+    "dep:update": "npx npm-check-updates -u",
     "release": "standard-version --releaseCommitMessageFormat 'chore(release): {{currentTag}} [skip ci]'"
   },
   "dependencies": {
-    "@mojaloop/central-services-error-handling": "13.2.1",
+    "@mojaloop/central-services-error-handling": "13.2.2",
     "knex": "3.3.0",
     "mysql": "^2.18.1",
     "mysql2": "^3.24.6"
@@ -72,7 +72,8 @@
     "minimatch@>=7": "11.0.9",
     "tap-out": {
       "trim": "0.0.3"
-    }
+    },
+    "cross-spawn@7": "7.1.0"
   },
   "allowScripts": {
     "pre-commit": true,
