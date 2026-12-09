@@ -61,5 +61,25 @@ services:
       retries: 10
       start_period: 30s
 
+  # Plain-TCP MySQL for the non-TLS reconnect test (test/integration/reconnect-non-tls.test.js).
+  # The test restarts this container to empty the server's caching_sha2_password auth cache,
+  # so nothing else may log in as example_user here over TLS or the socket.
+  mysql-plain:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: example_root_password
+      MYSQL_DATABASE: example_db
+      MYSQL_USER: example_user
+      MYSQL_PASSWORD: example_password
+    command:
+      - --bind-address=0.0.0.0
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
 volumes:
   mysql_data:
